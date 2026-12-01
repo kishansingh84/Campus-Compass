@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CampusCompass – First 15 Days</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fa;--surface:#fff;--ink:#14213d;--muted:#5b6780;--line:#dbe2ec;--brand:#0b8f7f;--brand-ink:#fff;--accent:#f5a524;--soft:#e3f4f1;--danger:#c0392b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1626;--surface:#16213a;--ink:#e8eefb;--muted:#9fb0cf;--line:#2a3856;--brand:#2dc4b2;--brand-ink:#06201c;--soft:#12302f;--accent:#f5b94a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1626;--surface:#16213a;--ink:#e8eefb;--muted:#9fb0cf;--line:#2a3856;--brand:#2dc4b2;--brand-ink:#06201c;--soft:#12302f;--accent:#f5b94a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.2}
+h1{font-size:1.9rem;font-weight:800}h2{font-size:1.35rem;font-weight:800}h3{font-size:1rem;font-weight:700}
+p{margin:.3rem 0}
+.muted{color:var(--muted);font-size:.9rem}
+.btn{background:var(--brand);color:var(--brand-ink);border:0;border-radius:10px;padding:.65rem 1rem;font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{padding:.4rem .75rem;font-size:.85rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem}
+.grid{display:grid;gap:1rem}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:.3rem .8rem;font-size:.85rem}
+.chip.on,.chip:hover{border-color:var(--brand);background:var(--soft)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#9aa5b8;margin-right:.35rem}
+.dot.on{background:#22b573}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:1.2rem}
+.login-box{width:min(420px,100%)}
+.login-box .brand{font-size:2.2rem;font-weight:800}
+label{display:block;font-weight:700;font-size:.9rem;margin:.9rem 0 .25rem}
+input,select{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.err{color:var(--danger);min-height:1.3rem;font-size:.9rem;margin-top:.5rem}
+/* nav */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:.5rem;padding:.6rem 1rem}
+.logo{font-weight:800;font-size:1.15rem;margin-right:auto}
+nav{display:flex;gap:.2rem;flex-wrap:wrap}
+nav a{padding:.45rem .75rem;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:700;font-size:.92rem}
+nav a.on{background:var(--soft);color:var(--ink)}
+#burger{display:none;padding:.4rem .7rem}
+@media (max-width:900px){#burger{display:block}nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--surface);border-bottom:1px solid var(--line);padding:.6rem 1rem;flex-direction:column}nav.open{display:flex}.hide-m{display:none}}
+main{max-width:1080px;margin:0 auto;padding:1.2rem 1rem 3rem}
+.view{display:none}.view.on{display:block}
+.view>*+*{margin-top:1rem}
+.bar-track{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar-fill{height:100%;background:var(--brand);transition:width .4s}
+.big{font-size:2rem;font-weight:800}
+/* checklist */
+.task{display:flex;gap:.8rem;align-items:center;width:100%;text-align:left;padding:.85rem 1rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:.5rem}
+.task .box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-weight:800}
+.task.done{background:var(--soft)}.task.done .box{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.task.done .t{text-decoration:line-through;color:var(--muted)}
+/* map */
+.map{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cell{aspect-ratio:1;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;font-weight:700;font-size:.8rem;padding:.3rem;display:grid;place-items:center;text-align:center}
+.cell.s{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 22%,var(--surface))}
+.cell.d{border-color:var(--brand);background:var(--soft)}
+.cell.p{border-style:dashed;border-color:var(--brand)}
+.map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+ol.steps{padding-left:1.2rem;margin:.4rem 0}
+ol.steps li{margin:.3rem 0}
+/* chat */
+.chat{display:grid;grid-template-columns:240px 1fr;gap:1rem;min-height:460px}
+.contacts button{display:flex;align-items:center;width:100%;text-align:left;padding:.65rem;border:0;background:transparent;border-radius:10px}
+.contacts button.on{background:var(--soft)}
+.badge{margin-left:auto;background:var(--danger);width:9px;height:9px;border-radius:50%}
+.pane{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.pane .top{padding:.8rem 1rem;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.5rem}
+#back{display:none}
+.msgs{flex:1;overflow:auto;padding:1rem;display:flex;flex-direction:column;gap:.5rem;min-height:260px;max-height:380px}
+.m{max-width:80%;padding:.55rem .8rem;border-radius:14px;background:var(--bg);border:1px solid var(--line);overflow-wrap:anywhere}
+.m.me{align-self:flex-end;background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.inp{display:flex;gap:.5rem;padding:.8rem;border-top:1px solid var(--line)}
+@media (max-width:700px){.chat{grid-template-columns:1fr}.chat.in .contacts{display:none}.chat:not(.in) .pane{display:none}#back{display:inline-block}}
+.ment{display:flex;flex-direction:column;gap:.5rem}
+#toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;max-width:90%}
+#toast.on{opacity:1}
+mark{background:var(--accent);color:#14213d;padding:0 .3em;border-radius:4px}
+</style>
+</head>
+<body>
+
+<section id="login">
+ <div class="card login-box">
+  <div class="brand">CampusCompass</div>
+  <p class="muted">Your guide for the first 15 days on campus. Sign in with your UID.</p>
+  <label for="uid">UID</label>
+  <input id="uid" value="12619016" autocomplete="username" inputmode="numeric">
+  <label for="pw">Password</label>
+  <input id="pw" type="password" placeholder="Any 4+ characters (demo)" autocomplete="current-password">
+  <div class="err" id="lerr" role="alert"></div>
+  <button class="btn" id="lbtn" style="width:100%;margin-top:.5rem">Log in</button>
+  <p class="muted" style="margin-top:1rem">Demo app: no real account is checked. UID must be 8 digits.</p>
+ </div>
+</section>
+
+<div id="app" hidden>
+<header><div class="bar">
+ <span class="logo">CampusCompass</span>
+ <button class="btn ghost sm" id="burger" aria-label="Open menu" aria-expanded="false">Menu</button>
+ <nav id="nav">
+  <a href="#home">Home</a><a href="#mentors">Mentors</a><a href="#chat">Chat Bot</a><a href="#map">Campus Map</a><a href="#list">15-Day List</a><a href="#profile">Profile</a>
+  <a href="#" id="logout" style="color:var(--danger)">Logout</a>
+ </nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+ <div><h1 id="wel">Welcome to the Campus!</h1>
+
+  <div class="row" style="margin-top:.5rem"><span class="chip">B.Tech CSE</span><span class="chip">Hostel BH-3</span><span class="chip">Mentor assigned</span></div></div>
+ <div class="grid g3">
+  <div class="card"><h3>Next class</h3><p class="big" id="cdown">--:--</p><p class="muted" id="cinfo"></p><button class="btn sm" id="navcls">Navigate to class</button></div>
+  <div class="card"><h3>15-day progress</h3><p class="big" id="hprog">0 of 15</p><div class="bar-track"><div class="bar-fill" id="hbar"></div></div><p class="muted" id="hnext" style="margin-top:.6rem"></p></div>
+  <div class="card"><h3>My senior mentor</h3><p><span class="dot on"></span><b>Arpit Pandey</b></p><p class="muted">2nd year CSE · daily 5 PM to 8 PM</p><div class="row" style="margin-top:.5rem"><button class="btn sm" data-go="chat" data-who="mentor">Chat now</button><button class="btn ghost sm" data-go="mentors">Profile</button></div></div>
+ </div>
+ <div class="row"><button class="btn" data-go="list">Continue checklist</button><button class="btn ghost" data-go="chat" data-who="bot">Ask Campus Bot</button><button class="btn ghost" id="ums">Open UMS guide</button></div>
+ <div class="card"><h3>Quick services</h3><p class="muted">Mess now: <b id="meal"></b> – <span id="menu"></span></p>
+  <div class="row" style="margin-top:.6rem"><button class="chip" data-go="map">Campus map</button><button class="chip" id="messbtn">Mess menu</button><button class="chip" id="evbtn">Events today</button></div></div>
+ <div class="card" id="umsbox" hidden><h3>UMS guide</h3><ol class="steps"><li>Open the university portal and log in with your UID.</li><li>Go to Timetable to see your class, room and faculty.</li><li>Check Attendance every week.</li><li>Download your fee receipt from Student Services.</li></ol></div>
+</section>
+
+<!-- MENTORS -->
+<section class="view" id="v-mentors">
+ <h2>Mentor directory</h2>
+ <div class="card"><div class="row"><input id="msearch" placeholder="Search name, skill or language (e.g. python)" style="flex:1;min-width:200px"><select id="mbranch" style="width:auto"><option value="">All branches</option><option>CSE</option><option>ECE</option><option>ME</option></select></div>
+  <div class="row" id="mchips" style="margin-top:.7rem"></div></div>
+ <div class="grid g3" id="mlist"></div>
+</section>
+
+<!-- CHAT -->
+<section class="view" id="v-chat">
+ <h2>Chat and support</h2>
+ <div class="chat" id="chatbox">
+  <div class="card contacts" id="contacts"></div>
+  <div class="card pane">
+   <div class="top"><button class="btn ghost sm" id="back" aria-label="Back to contacts">Back</button><div><b id="who">Campus AI Bot</b><div class="muted" id="whosub"></div></div></div>
+   <div class="msgs" id="msgs" aria-live="polite"></div>
+   <div class="row" style="padding:0 .8rem" id="chips"></div>
+   <div class="inp"><input id="cin" placeholder="Type your query..."><button class="btn" id="send">Send</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- MAP -->
+<section class="view" id="v-map">
+ <h2>Campus navigator</h2>
+ <div class="card"><div class="grid g2"><div><label for="from" style="margin-top:0">Start</label><select id="from"></select></div><div><label for="to" style="margin-top:0">Destination</label><select id="to"></select></div></div>
+  <button class="btn" id="find" style="margin-top:1rem">Find shortest route</button></div>
+ <div class="card"><div class="map" id="map"></div><div id="route" style="margin-top:1rem"></div></div>
+</section>
+
+<!-- LIST -->
+<section class="view" id="v-list">
+ <h2>First 15 days checklist</h2>
+ <div class="card"><p class="big" id="lprog">0 of 15</p><div class="bar-track"><div class="bar-fill" id="lbar"></div></div></div>
+ <div id="tasks"></div>
+</section>
+
+<!-- PROFILE -->
+<section class="view" id="v-profile">
+ <h2>Student profile</h2>
+ <div class="grid g2">
+  <div class="card"><h3 id="pname">Divyansh Singh</h3><p class="muted">UID <span id="puid"></span></p><p>B.Tech CSE · Hostel BH-3 · Mess A</p><p class="muted">divyansh.12619016@college.edu</p></div>
+  <div class="card"><h3>Assigned mentor</h3><p>Arpit Pandey, 2nd year CSE</p><div class="row" style="margin-top:.5rem"><button class="btn sm" data-go="chat" data-who="mentor">Send message</button><button class="btn ghost sm" data-go="mentors">Directory</button></div></div>
+ </div>
+ <div class="grid g3">
+  <button class="card" data-go="list" style="text-align:left"><h3>Tasks done</h3><p class="big" id="pt">0/15</p></button>
+  <div class="card"><h3>Attendance</h3><p class="big">88.4%</p></div>
+  <div class="card"><h3>Events saved</h3><p class="big" id="pe">0</p><p class="muted" id="pel"></p></div>
+ </div>
+ <button class="btn ghost" id="logout2">Sign out</button>
+</section>
+</main>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},2200)}
+
+var TASKS=["Complete fee payment and verify receipt","Collect hostel room key and ID card","Log in to UMS and check your timetable","Walk the route from hostel to your block","Meet your senior mentor","Join the class WhatsApp group","Visit the library and get membership","Check mess timings and menu","Save emergency and help-desk numbers","Attend the orientation session","Find all your labs on the map","Open a campus bank account / ID wallet","Register for one club or event","Review hostel rules and curfew","Reflect: list questions for your mentor"];
+var done=[],saved=[],user=null;
+var BUILD=[["Gate-1",0,0],["Block 30 Admin",1,0],["Auditorium",2,0],["Block 32 ECE",3,0],["BH-3 (Sports)",0,1],["Library",1,1],["Central Plaza",2,1],["Block 34 CSE",3,1]];
+var MENT=[{n:"Arpit Pandey",y:"2nd year",b:"CSE",h:"BH-3, 214",l:"Hindi, English",s:["Python Lab","DSA","UMS help"],r:4.8,on:true},{n:"Simran Kaur",y:"3rd year",b:"CSE",h:"GH-2, 105",l:"Punjabi, Hindi",s:["Web Dev","Placements"],r:4.6,on:false},{n:"Rohan Mehta",y:"2nd year",b:"ECE",h:"BH-1, 310",l:"English, Hindi",s:["Electronics","C Programming"],r:4.4,on:true},{n:"Ananya Das",y:"3rd year",b:"ME",h:"GH-1, 207",l:"Bengali, English",s:["CAD","Workshop"],r:4.7,on:true},{n:"Karan Verma",y:"4th year",b:"CSE",h:"BH-4, 118",l:"Hindi",s:["Python Lab","Internships"],r:4.9,on:false}];
+var MENU={Breakfast:"Poha, boiled eggs, tea",Lunch:"Rajma chawal, roti, salad",Snacks:"Samosa, chutney, chai",Dinner:"Paneer curry, dal, rice, roti"};
+
+/* ---------- login ---------- */
+function showApp(){$('#login').hidden=true;$('#app').hidden=false;$('#wel').textContent='Welcome to Campus, '+(user.name)+'!';$('#puid').textContent=user.uid;$('#pname').textContent=user.name;route()}
+function login(){var u=$('#uid').value.trim(),p=$('#pw').value;
+ if(!/^\d{8}$/.test(u)){$('#lerr').textContent='Enter your 8-digit UID.';return}
+ if(p.length<4){$('#lerr').textContent='Password must have at least 4 characters.';return}
+ $('#lerr').textContent='';user={uid:u,name:u==='12619016'?'Divyansh':'Student'};store.set('cc_user',JSON.stringify(user));loadState();showApp();toast('Logged in')}
+function logout(e){if(e)e.preventDefault();store.del('cc_user');user=null;$('#app').hidden=true;$('#login').hidden=false;$('#pw').value='';location.hash='';toast('Logged out')}
+$('#lbtn').onclick=login;$('#pw').onkeydown=function(e){if(e.key==='Enter')login()};
+$('#logout').onclick=logout;$('#logout2').onclick=logout;
+function loadState(){try{done=JSON.parse(store.get('cc_done_'+user.uid)||'[]')}catch(e){done=[]}try{saved=JSON.parse(store.get('cc_ev_'+user.uid)||'[]')}catch(e){saved=[]}if(!done.length&&user.uid==='12619016'&&store.get('cc_done_'+user.uid)===null)done=[0,1,2,3]}
+function persist(){store.set('cc_done_'+user.uid,JSON.stringify(done));store.set('cc_ev_'+user.uid,JSON.stringify(saved))}
+
+/* ---------- routing ---------- */
+var VIEWS=['home','mentors','chat','map','list','profile'];
+function route(){if(!user)return;var h=(location.hash||'#home').slice(1);if(VIEWS.indexOf(h)<0)h='home';
+ $$('.view').forEach(function(v){v.classList.toggle('on',v.id==='v-'+h)});
+ $$('nav a[href^="#"]').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+h)});
+ $('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
+ if(h==='home')renderHome();if(h==='list')renderTasks();if(h==='profile')renderProfile();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+$('#burger').onclick=function(){var o=$('#nav').classList.toggle('open');this.setAttribute('aria-expanded',o)};
+document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(!g)return;var w=g.getAttribute('data-who');if(w)openChat(w);location.hash='#'+g.getAttribute('data-go');if(location.hash==='#'+g.getAttribute('data-go')&&w)route()});
+
+/* ---------- home ---------- */
+function slot(){var h=new Date().getHours();return h<10?'Breakfast':h<15?'Lunch':h<18?'Snacks':'Dinner'}
+function nextClass(){var n=new Date(),t=new Date(n);t.setMinutes(0,0,0);t.setHours(n.getHours()+1);if(t.getHours()<9)t.setHours(9);if(t.getHours()>17){t.setDate(t.getDate()+1);t.setHours(9)}return t}
+function renderHome(){var p=done.length;$('#hprog').textContent=p+' of 15 done ('+Math.round(p/15*100)+'%)';$('#hbar').style.width=(p/15*100)+'%';
+ var nx=TASKS.filter(function(_,i){return done.indexOf(i)<0})[0];$('#hnext').textContent=nx?'Next task: '+nx:'All 15 tasks done. Great start!';
+ $('#meal').textContent=slot();$('#menu').textContent=MENU[slot()];tick()}
+function tick(){if($('#v-home').classList.contains('on')||true){var t=nextClass(),d=Math.max(0,t-new Date()),m=Math.floor(d/60000),s=Math.floor(d%60000/1000);
+ $('#cdown').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('#cinfo').textContent='Block 34, Room 204 · starts at '+t.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}}
+setInterval(tick,1000);
+$('#navcls').onclick=function(){$('#from').value='BH-3 (Sports)';$('#to').value='Block 34 CSE';location.hash='#map';setTimeout(findRoute,0)};
+$('#ums').onclick=function(){var b=$('#umsbox');b.hidden=!b.hidden};
+$('#messbtn').onclick=function(){toast(slot()+': '+MENU[slot()])};
+$('#evbtn').onclick=function(){var ev='Club fair, 4 PM, Auditorium';if(saved.indexOf(ev)<0){saved.push(ev);persist();toast('Saved: '+ev)}else toast('Already saved')};
+
+/* ---------- checklist ---------- */
+function renderTasks(){var c=$('#tasks');c.innerHTML='';TASKS.forEach(function(t,i){var b=document.createElement('button');b.className='task'+(done.indexOf(i)>=0?' done':'');b.setAttribute('aria-pressed',done.indexOf(i)>=0);
+ b.innerHTML='<span class="box">'+(done.indexOf(i)>=0?'✓':'')+'</span><span class="t"></span>';b.querySelector('.t').textContent='Day '+(i+1)+': '+t;
+ b.onclick=function(){var k=done.indexOf(i);if(k>=0)done.splice(k,1);else{done.push(i);if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}}persist();renderTasks()};c.appendChild(b)});
+ $('#lprog').textContent=done.length+' of 15 done';$('#lbar').style.width=(done.length/15*100)+'%'}
+
+/* ---------- profile ---------- */
+function renderProfile(){$('#pt').textContent=done.length+'/15';$('#pe').textContent=saved.length;$('#pel').textContent=saved.join('; ')}
+
+/* ---------- map ---------- */
+function initMap(){var f=$('#from'),t=$('#to');BUILD.forEach(function(b){f.add(new Option(b[0],b[0]));t.add(new Option(b[0],b[0]))});f.value='BH-3 (Sports)';t.value='Block 34 CSE';drawMap()}
+function bi(n){return BUILD.filter(function(b){return b[0]===n})[0]}
+function drawMap(path,from,to){var m=$('#map');m.innerHTML='';BUILD.forEach(function(b){var c=document.createElement('div');c.className='cell';c.style.gridColumn=b[1]+1;c.style.gridRow=b[2]+1;c.textContent=b[0];
+ if(b[0]===from)c.classList.add('s');else if(b[0]===to)c.classList.add('d');else if(path&&path.indexOf(b[0])>=0)c.classList.add('p');
+ c.tabIndex=0;c.onclick=function(){if(!$('#from').dataset.pick||$('#from').dataset.pick==='1'){$('#from').value=b[0];$('#from').dataset.pick='2'}else{$('#to').value=b[0];$('#from').dataset.pick='1'}drawMap()};m.appendChild(c)});
+ if(path){var pts=path.map(function(n){var b=bi(n);return(b[1]*100+50)+','+(b[2]*100+50)}).join(' ');m.insertAdjacentHTML('beforeend','<svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="#f5a524" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 10" vector-effect="non-scaling-stroke"/></svg>')}}
+function findRoute(){var a=bi($('#from').value),b=bi($('#to').value),r=$('#route');
+ if(a[0]===b[0]){r.innerHTML='<p class="muted">Start and destination are the same. Pick a different destination.</p>';drawMap();return}
+ var path=[a[0]],x=a[1],y=a[2];while(x!==b[1]){x+=b[1]>x?1:-1;path.push(nm(x,y))}while(y!==b[2]){y+=b[2]>y?1:-1;path.push(nm(x,y))}
+ var cells=path.length-1,dist=cells*157,min=Math.max(1,Math.round(dist/67));drawMap(path,a[0],b[0]);
+ var li='<li>Exit '+a[0]+' and take the paved walkway.</li>';path.slice(1,-1).forEach(function(n){li+='<li>'+(n==='Library'?'Pass the library clock tower on your right.':'Continue past '+n+'.')+'</li>'});li+='<li>Arrive at '+b[0]+' and take the stairs or lift.</li>';
+ r.innerHTML='<h3>'+min+' min walk · '+dist+' m</h3><ol class="steps">'+li+'</ol><p class="muted">Tip: when it rains, use covered walkways near the Auditorium.</p>'}
+function nm(x,y){return BUILD.filter(function(b){return b[1]===x&&b[2]===y})[0][0]}
+$('#find').onclick=findRoute;
+
+/* ---------- mentors ---------- */
+var skillSel=[];
+function allSkills(){var s=[];MENT.forEach(function(m){m.s.forEach(function(k){if(s.indexOf(k)<0)s.push(k)})});return s}
+function renderMentors(){var q=$('#msearch').value.trim().toLowerCase(),br=$('#mbranch').value,l=$('#mlist');l.innerHTML='';
+ var res=MENT.filter(function(m){var hay=(m.n+' '+m.l+' '+m.s.join(' ')).toLowerCase();return(!br||m.b===br)&&(!q||q.split(/\s+/).every(function(w){return hay.indexOf(w)>=0}))&&skillSel.every(function(k){return m.s.indexOf(k)>=0})});
+ if(!res.length){l.innerHTML='<div class="card"><p>No mentors match. Clear the search or pick fewer skills.</p></div>';return}
+ res.forEach(function(m){var c=document.createElement('div');c.className='card ment';
+ c.innerHTML='<div><span class="dot'+(m.on?' on':'')+'"></span><b></b> <span class="muted">'+(m.on?'Online':'Away')+'</span></div><div class="muted"></div><div class="muted"></div><div class="row"></div><div class="row"><button class="btn sm c">Connect</button><button class="btn ghost sm v">View contacts</button></div>';
+ c.querySelector('b').textContent=m.n;var d=c.querySelectorAll('.muted');d[1].textContent=m.y+' '+m.b+' · '+m.h;d[2].textContent=m.l+' · rating '+m.r;
+ m.s.forEach(function(k){var s=document.createElement('span');s.className='chip';s.textContent=k;c.querySelectorAll('.row')[0].appendChild(s)});
+ c.querySelector('.c').onclick=function(){openChat('m:'+m.n);location.hash='#chat';route()};c.querySelector('.v').onclick=function(){toast(m.n+' · '+m.h)};l.appendChild(c)})}
+function initMentors(){var c=$('#mchips');allSkills().forEach(function(k){var b=document.createElement('button');b.className='chip';b.textContent=k;b.onclick=function(){var i=skillSel.indexOf(k);if(i>=0)skillSel.splice(i,1);else skillSel.push(k);b.classList.toggle('on');renderMentors()};c.appendChild(b)});$('#msearch').oninput=renderMentors;$('#mbranch').onchange=renderMentors;renderMentors()}
+
+/* ---------- chat ---------- */
+var CONT=[{id:'bot',n:'Campus AI Bot',on:true,sub:'Answers instantly'},{id:'mentor',n:'Senior mentor (Arpit)',on:true,sub:'Online 5 PM to 8 PM'},{id:'place',n:'Placement senior',on:false,sub:'Away'},{id:'care',n:'Hostel caretaker',on:true,sub:'Office 9 AM to 6 PM'}];
+var LOG={},UNREAD={mentor:true},cur='bot';
+var CHIPS=['Where is my class?','Contact mentor','Events today','Mess menu','UMS timetable','Emergency'];
+function bot(q){q=q.toLowerCase();
+ if(/lab/.test(q))return'Lab 3 is on the 2nd floor of Block 34 CSE, next to the staircase. Open Campus Map for the route.';
+ if(/class|room|where/.test(q))return'Your next class is in Block 34, Room 204. From BH-3 it is a 7 minute walk (470 m).';
+ if(/mess|menu|food|lunch|dinner|breakfast/.test(q))return slot()+' today: '+MENU[slot()]+'.';
+ if(/ums|timetable|portal/.test(q))return'Log in to UMS, open Timetable, then pick your section. Use Open UMS guide on Home for the steps.';
+ if(/mentor|senior/.test(q))return'Your mentor is Arpit Pandey, online daily 5 PM to 8 PM. Tap "Senior mentor" in the contact list to message.';
+ if(/event/.test(q))return'Today: Club fair at 4 PM in the Auditorium.';
+ if(/emergency|help|security/.test(q))return'Campus security: 0161-0000-100 (demo number). For a medical emergency, go to the health centre near Gate-1.';
+ if(/hi|hello|hey/.test(q))return'Hi! Ask me about classes, labs, mess, UMS or events.';
+ return'I did not understand that. Try "Where is Lab 3?" or tap a chip below.'}
+function cname(id){if(id.indexOf('m:')===0)return id.slice(2);return CONT.filter(function(c){return c.id===id})[0].n}
+function renderContacts(){var c=$('#contacts');c.innerHTML='';CONT.concat(MENT.filter(function(m){return LOG['m:'+m.n]}).map(function(m){return{id:'m:'+m.n,n:m.n,on:m.on}})).forEach(function(x){var b=document.createElement('button');b.className=x.id===cur?'on':'';b.innerHTML='<span class="dot'+(x.on?' on':'')+'"></span><span></span>'+(UNREAD[x.id]?'<i class="badge"></i>':'');b.children[1].textContent=x.n;b.onclick=function(){openChat(x.id)};c.appendChild(b)})}
+function openChat(id){cur=id;delete UNREAD[id];if(!LOG[id]){LOG[id]=[];push(id,id==='bot'?'Hi '+(user?user.name:'')+'! Ask me anything about campus.':'Hi! How can I help you?','them')}
+ $('#chatbox').classList.add('in');$('#who').textContent='You are talking to: '+(id==='bot'?'Bot':id==='care'||id==='place'?'Staff / Senior':'Mentor')+' – '+cname(id);
+ var sub=CONT.filter(function(c){return c.id===id})[0];$('#whosub').textContent=sub?sub.sub:'Senior mentor';renderContacts();renderMsgs()}
+function push(id,t,w){LOG[id].push({t:t,w:w})}
+function renderMsgs(){var m=$('#msgs');m.innerHTML='';(LOG[cur]||[]).forEach(function(x){var d=document.createElement('div');d.className='m'+(x.w==='me'?' me':'');d.textContent=x.t;m.appendChild(d)});m.scrollTop=m.scrollHeight}
+function send(t){t=t.trim();if(!t)return;var id=cur;push(id,t,'me');renderMsgs();$('#cin').value='';
+ setTimeout(function(){var r=id==='bot'?bot(t):'Thanks for your message. I will reply with details soon. (Simulated reply)';push(id,r,'them');if(cur===id)renderMsgs();else{UNREAD[id]=true;renderContacts()}},id==='bot'?500:1200)}
+$('#send').onclick=function(){send($('#cin').value)};$('#cin').onkeydown=function(e){if(e.key==='Enter')send(this.value)};
+$('#back').onclick=function(){$('#chatbox').classList.remove('in')};
+function initChat(){var c=$('#chips');CHIPS.forEach(function(t){var b=document.createElement('button');b.className='chip';b.textContent=t;b.onclick=function(){if(t==='Contact mentor'){openChat('mentor');return}if(cur!=='bot')openChat('bot');send(t)};c.appendChild(b)});openChat('bot');$('#chatbox').classList.remove('in')}
+
+/* ---------- boot ---------- */
+initMap();initMentors();initChat();
+try{var u=JSON.parse(store.get('cc_user')||'null');if(u&&u.uid){user=u;loadState();showApp()}}catch(e){}
+})();
+</script>
+</body>
+</html>
